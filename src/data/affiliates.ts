@@ -9,6 +9,12 @@
  * (see README → decisions). Swap `url` when the tracking links exist.
  */
 
+import AFF from "./affiliate.json";
+
+/** Tracking links from affiliate.json, written by affiliate-slots/sync.py; a null url keeps the card hidden. */
+const tracked = (slot: string): string | null =>
+  ((AFF.slots as Record<string, { url: string | null }>)[slot] || { url: null }).url;
+
 export type AffiliateSlotId =
   | "wise"
   | "travel-insurance"
@@ -53,8 +59,8 @@ export const AFFILIATES: Record<AffiliateSlotId, AffiliateOffer> = {
     blurb: "ลงเครื่องปุ๊บ มีเน็ตปั๊บ ไม่ต้องหาซิมที่สนามบิน",
     cta: "ดู eSIM ประเทศปลายทาง",
     emoji: "📶",
-    url: "#airalo", // TODO: Airalo affiliate link
-    live: false,
+    url: tracked("hf-airalo") ?? "#airalo",
+    live: Boolean(tracked("hf-airalo")),
   },
   translation: {
     id: "translation",
@@ -71,8 +77,8 @@ export const AFFILIATES: Record<AffiliateSlotId, AffiliateOffer> = {
     blurb: "เทียบราคาหลายสายการบิน หาวันที่ถูกที่สุด",
     cta: "ค้นหาเที่ยวบิน",
     emoji: "🎫",
-    url: "#flights", // TODO: flights affiliate link
-    live: false,
+    url: tracked("hf-flights") ?? "#flights",
+    live: Boolean(tracked("hf-flights")),
   },
 };
 
