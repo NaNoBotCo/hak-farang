@@ -9,6 +9,7 @@ last_verified: "2026-07-25"
 order: 2
 affiliate_slots:
   - travel-insurance
+  - flights
 pack:
   title: แพ็กวีซ่าเชงเก้น — เช็กลิสต์ + ฟอร์มจดหมายเชิญ + จดหมายสปอนเซอร์ + ไทม์ไลน์
   price_thb: 299
